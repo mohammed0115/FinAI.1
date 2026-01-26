@@ -1149,7 +1149,9 @@ async def create_invoice(data: InvoiceCreate, current_user: Dict = Depends(get_c
         tax = taxable * (line.tax_percent / 100)
         line_total = taxable + tax
         
-        lines.append(OrderLine(**line.model_dump(), line_total=line_total))
+        line_data = line.model_dump()
+        line_data["line_total"] = line_total
+        lines.append(OrderLine(**line_data))
         subtotal += base_total
         discount_total += discount
         tax_total += tax
