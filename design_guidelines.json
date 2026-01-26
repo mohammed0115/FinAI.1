@@ -1,0 +1,145 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "E1 Enterprise ERP",
+      "archetype": "Swiss & High-Contrast (Archetype 4) with Jewel Accents",
+      "core_values": ["Clarity", "Precision", "Authority", "Efficiency"],
+      "emotional_tone": "Professional, Trustworthy, Calm, Data-Driven"
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Chivo, sans-serif",
+        "body": "Inter, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-4xl font-bold tracking-tight lg:text-5xl",
+        "h2": "text-3xl font-semibold tracking-tight",
+        "h3": "text-2xl font-semibold tracking-tight",
+        "h4": "text-xl font-semibold tracking-tight",
+        "p": "text-sm leading-7 text-muted-foreground",
+        "small": "text-xs font-medium leading-none"
+      },
+      "imports": [
+        "@import url('https://fonts.googleapis.com/css2?family=Chivo:wght@300;400;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');"
+      ]
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "DEFAULT": "#0F172A",
+          "foreground": "#F8FAFC",
+          "description": "Deep Slate/Obsidian for authority and focus"
+        },
+        "secondary": {
+          "DEFAULT": "#F1F5F9",
+          "foreground": "#0F172A",
+          "description": "Light Slate for secondary actions"
+        },
+        "accent": {
+          "DEFAULT": "#10B981",
+          "foreground": "#FFFFFF",
+          "description": "Emerald Green for financial success/growth"
+        },
+        "destructive": {
+          "DEFAULT": "#EF4444",
+          "foreground": "#FFFFFF"
+        },
+        "background": {
+          "app": "#F8FAFC",
+          "card": "#FFFFFF",
+          "sidebar": "#0F172A"
+        },
+        "border": "#E2E8F0",
+        "muted": "#64748B"
+      },
+      "gradients": {
+        "login_overlay": "linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.4))",
+        "active_nav": "linear-gradient(90deg, rgba(16, 185, 129, 0.1) 0%, transparent 100%)"
+      }
+    },
+    "spacing": {
+      "container_padding": "p-6 md:p-8 lg:p-12",
+      "section_gap": "gap-8",
+      "component_gap": "gap-4",
+      "radius": {
+        "default": "0.5rem",
+        "card": "0.75rem",
+        "button": "0.375rem"
+      }
+    },
+    "layout": {
+      "structure": "Sidebar (Left, Fixed, Dark) + Header (Top, Sticky, Light) + Main Content (Scrollable, Light Grey Bg)",
+      "grid_system": "Bento Grid Mode B (High Density)",
+      "max_width": "max-w-[1600px] mx-auto",
+      "z_index": {
+        "header": 40,
+        "sidebar": 50,
+        "modal": 100,
+        "toast": 110
+      }
+    },
+    "components": {
+      "buttons": {
+        "style": "Sharp or slightly rounded (rounded-md). No pill shapes for ERP.",
+        "primary": "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm",
+        "secondary": "bg-white border border-input hover:bg-accent hover:text-accent-foreground"
+      },
+      "cards": {
+        "style": "Flat, 1px border (border-slate-200), subtle shadow-sm. No heavy drop shadows.",
+        "hover": "hover:border-slate-300 transition-colors duration-200"
+      },
+      "tables": {
+        "style": "High density. Header: bg-slate-50 text-xs uppercase tracking-wider text-slate-500. Rows: border-b border-slate-100 hover:bg-slate-50/50.",
+        "cell_padding": "px-4 py-3"
+      },
+      "inputs": {
+        "style": "bg-white border-slate-200 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+      }
+    },
+    "motion": {
+      "page_transition": {
+        "initial": { "opacity": 0, "y": 10 },
+        "animate": { "opacity": 1, "y": 0 },
+        "exit": { "opacity": 0, "y": -10 },
+        "transition": { "duration": 0.3, "ease": "easeOut" }
+      },
+      "stagger": 0.05,
+      "hover_scale": 1.01
+    },
+    "assets": {
+      "images": {
+        "login_background": "https://images.unsplash.com/photo-1589936009537-bda4341d578f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMG1vZGVybiUyMG9mZmljZSUyMGFyY2hpdGVjdHVyZSUyMG1pbmltYWx8ZW58MHx8fHwxNzY5NDYxODEzfDA&ixlib=rb-4.1.0&q=85",
+        "logo_placeholder": "https://placehold.co/40x40/0F172A/FFFFFF?text=E1"
+      },
+      "icons": "Lucide React (default). Use thin strokes (1.5px) for elegance."
+    }
+  },
+  "implementation_guide": {
+    "steps": [
+      "1. Configure Tailwind theme in tailwind.config.js with new colors and fonts.",
+      "2. Update index.css with @import for fonts and base styles.",
+      "3. Create a 'Layout' component with Sidebar and Header.",
+      "4. Customize Shadcn components (Card, Button, Table) to match the 'Swiss' aesthetic.",
+      "5. Implement the Dashboard using the Bento Grid strategy.",
+      "6. Build the Login page with the selected background image and glassmorphism card."
+    ],
+    "libraries": {
+      "charts": "Recharts (via Shadcn Charts)",
+      "icons": "lucide-react",
+      "motion": "framer-motion",
+      "forms": "react-hook-form + zod",
+      "date": "date-fns",
+      "toast": "sonner"
+    }
+  },
+  "universal_guidelines": [
+    "Avoid 'AI Slop': Do not use generic gradients or centered layouts.",
+    "Contrast is King: Ensure all text is legible. Use Slate-900 for main text, Slate-500 for secondary.",
+    "Density: This is an ERP. Use screen real estate efficiently. Avoid excessive whitespace in data tables.",
+    "Feedback: Every action (save, delete, update) must have a toast notification.",
+    "Loading States: Use Skeleton loaders for all data fetching.",
+    "Empty States: Never leave a blank screen. Use a simple icon + text for empty states.",
+    "Accessibility: Ensure keyboard navigation works for all forms and menus."
+  ]
+}
