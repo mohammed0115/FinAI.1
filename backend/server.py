@@ -902,11 +902,12 @@ async def create_journal_entry(data: JournalEntryCreate, current_user: Dict = De
         account = await db.accounts.find_one({"id": line.account_id, "company_id": current_user["company_id"]}, {"_id": 0})
         if not account:
             raise HTTPException(status_code=400, detail=f"Account {line.account_id} not found")
-        enriched_lines.append(JournalLine(
-            **line.model_dump(),
-            account_code=account["code"],
-            account_name=account["name"]
-        ))
+        line_data = line.model_dump()
+        line_data.update({
+            "account_code": account["code"],
+            "account_name": account["name"]
+        })
+        enriched_lines.append(JournalLine(**line_data))
     
     entry_number = await generate_sequence(current_user["company_id"], "JE")
     entry = JournalEntry(
